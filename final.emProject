@@ -1,0 +1,335 @@
+<!DOCTYPE CrossStudio_Project_File>
+<solution
+  Name="mbf_fac_Client_v1_nrf52832_xxAA_s132_7.2.0"
+  target="8"
+  version="2">
+  <configuration
+    Name="Debug"
+    arm_use_builtins="Yes"
+    build_intermediate_directory="build/$(ProjectName)_$(Configuration)/obj"
+    build_output_directory="build/$(ProjectName)_$(Configuration)"
+    gcc_debugging_level="Level 3"
+    gcc_entry_point="Reset_Handler"
+    gcc_omit_frame_pointer="No"
+    gcc_optimization_level="Debug" />
+  <configuration
+    Name="Release"
+    arm_use_builtins="Yes"
+    build_intermediate_directory="build/$(ProjectName)_$(Configuration)/obj"
+    build_output_directory="build/$(ProjectName)_$(Configuration)"
+    gcc_debugging_level="None"
+    gcc_entry_point="Reset_Handler"
+    gcc_omit_frame_pointer="Yes"
+    gcc_optimization_level="Optimize For Size" />
+  <configuration
+    Name="ReleaseWithDebugInformation"
+    arm_use_builtins="Yes"
+    build_intermediate_directory="build/$(ProjectName)_$(Configuration)/obj"
+    build_output_directory="build/$(ProjectName)_$(Configuration)"
+    gcc_debugging_level="Level 3"
+    gcc_entry_point="Reset_Handler"
+    gcc_omit_frame_pointer="Yes"
+    gcc_optimization_level="Optimize For Size" />
+  <project Name="mbf_fac_Client_v1_nrf52832_xxAA_s132_7.2.0">
+    <configuration
+      LIBRARY_IO_TYPE="RTT"
+      Name="Common"
+      arm_architecture="v7EM"
+      arm_core_type="Cortex-M4"
+      arm_endian="Little"
+      arm_fp_abi="Hard"
+      arm_fpu_type="FPv4-SP-D16"
+      arm_linker_heap_size="1024"
+      arm_linker_process_stack_size="0"
+      arm_linker_stack_size="2048"
+      arm_linker_treat_warnings_as_errors="No"
+      arm_simulator_memory_simulation_parameter="RWX 00000000,00100000,FFFFFFFF;RWX 20000000,00010000,CDCDCDCD"
+      arm_target_device_name="nrf52832_xxAA"
+      arm_target_interface_type="SWD"
+      c_preprocessor_definitions="NO_VTOR_CONFIG;USE_APP_CONFIG;CONFIG_APP_IN_CORE;NRF52_SERIES;NRF52832;NRF52832_XXAA;S132;SOFTDEVICE_PRESENT;NRF_SD_BLE_API_VERSION=7;NRF_LOG_USES_RTT=1;NRF_MESH_LOG_ENABLE=NRF_LOG_USES_RTT;BOARD_PCA10040;CONFIG_GPIO_AS_PINRESET;USE_GLCD_CONFIG;USE_AT24C_CONFIG;USE_UART_CONFIG;USE_LOG_BACKEND_RTT_CONFIG"
+      c_user_include_directories="sourcesFiles/common/include;sourcesFiles/include;sourcesFiles/glcd_drivers;sourcesFiles/eeprom_drivers;sourcesFiles/gpio_drivers;sourcesFiles/sensor_drivers;sourcesFiles/timer_drivers;sourcesFiles/models/foundation/config/include;sourcesFiles/models/foundation/health/include;sourcesFiles/models/model_spec/common/include;sourcesFiles/models/model_spec/generic_dtt/include;sourcesFiles/models/model_spec/generic_level/include;sourcesFiles/models/model_spec/scene/include;sourcesFiles/mesh/access/api;sourcesFiles/mesh/access/include;sourcesFiles/external/micro-ecc;sourcesFiles/external/rtt/include;sourcesFiles/mesh/bearer/api;sourcesFiles/mesh/bearer/include;sourcesFiles/mesh/core/api;sourcesFiles/mesh/core/include;sourcesFiles/mesh/dfu/api;sourcesFiles/mesh/dfu/include;sourcesFiles/mesh/friend/api;sourcesFiles/mesh/friend/include;sourcesFiles/mesh/gatt/api;sourcesFiles/mesh/gatt/include;sourcesFiles/mesh/prov/api;sourcesFiles/mesh/prov/include;sourcesFiles/mesh/stack/api;$(SDK_ROOT:../../../../nRF5_SDK_17.1.0_ddde560)/components/ble/common;$(SDK_ROOT:../../../../nRF5_SDK_17.1.0_ddde560)/components/boards;$(SDK_ROOT:../../../../nRF5_SDK_17.1.0_ddde560)/components/libraries/atomic;$(SDK_ROOT:../../../../nRF5_SDK_17.1.0_ddde560)/components/libraries/bsp;$(SDK_ROOT:../../../../nRF5_SDK_17.1.0_ddde560)/components/libraries/button;$(SDK_ROOT:../../../../nRF5_SDK_17.1.0_ddde560)/components/libraries/delay;$(SDK_ROOT:../../../../nRF5_SDK_17.1.0_ddde560)/components/libraries/experimental_section_vars;$(SDK_ROOT:../../../../nRF5_SDK_17.1.0_ddde560)/components/libraries/fifo;$(SDK_ROOT:../../../../nRF5_SDK_17.1.0_ddde560)/components/libraries/gfx;$(SDK_ROOT:../../../../nRF5_SDK_17.1.0_ddde560)/components/libraries/log;$(SDK_ROOT:../../../../nRF5_SDK_17.1.0_ddde560)/components/libraries/log/src;$(SDK_ROOT:../../../../nRF5_SDK_17.1.0_ddde560)/components/libraries/pwm/;$(SDK_ROOT:../../../../nRF5_SDK_17.1.0_ddde560)/components/libraries/strerror;$(SDK_ROOT:../../../../nRF5_SDK_17.1.0_ddde560)/components/libraries/timer;$(SDK_ROOT:../../../../nRF5_SDK_17.1.0_ddde560)/components/libraries/uart;$(SDK_ROOT:../../../../nRF5_SDK_17.1.0_ddde560)/components/libraries/util;$(SDK_ROOT:../../../../nRF5_SDK_17.1.0_ddde560)/components/softdevice/common;$(SDK_ROOT:../../../../nRF5_SDK_17.1.0_ddde560)/components/softdevice/s132/headers/;$(SDK_ROOT:../../../../nRF5_SDK_17.1.0_ddde560)/components/softdevice/s132/headers/nrf52/;$(SDK_ROOT:../../../../nRF5_SDK_17.1.0_ddde560)/components/toolchain/cmsis/include;$(SDK_ROOT:../../../../nRF5_SDK_17.1.0_ddde560)/components/toolchain/cmsis/dsp/GCC;$(SDK_ROOT:../../../../nRF5_SDK_17.1.0_ddde560)/components/toolchain/gcc;$(SDK_ROOT:../../../../nRF5_SDK_17.1.0_ddde560)/external/thedotfactory_fonts;$(SDK_ROOT:../../../../nRF5_SDK_17.1.0_ddde560)/external/utf_converter;$(SDK_ROOT:../../../../nRF5_SDK_17.1.0_ddde560)/integration/nrfx;$(SDK_ROOT:../../../../nRF5_SDK_17.1.0_ddde560)/integration/nrfx/legacy/;$(SDK_ROOT:../../../../nRF5_SDK_17.1.0_ddde560)/modules/nrfx;$(SDK_ROOT:../../../../nRF5_SDK_17.1.0_ddde560)/modules/nrfx/drivers;$(SDK_ROOT:../../../../nRF5_SDK_17.1.0_ddde560)/modules/nrfx/drivers/include;$(SDK_ROOT:../../../../nRF5_SDK_17.1.0_ddde560)/modules/nrfx/hal;$(SDK_ROOT:../../../../nRF5_SDK_17.1.0_ddde560)/modules/nrfx/mdk;../../../../nrf5_SDK_for_Mesh_v5.0.0_src/mesh/access/include;../../../../nrf5_SDK_for_Mesh_v5.0.0_src/models/model_spec/generic_dtt/include;sourcesFiles/glcd_drivers/Colors;../../../../nrf5_SDK_for_Mesh_v5.0.0_src/models/model_spec/generic_level/include;../../../../nrf5_SDK_for_Mesh_v5.0.0_src/models/model_spec/common/include;../../../../nrf5_SDK_for_Mesh_v5.0.0_src/models/model_spec/scene/include;../../../../nrf5_SDK_for_Mesh_v5.0.0_src/mesh/bearer/include;../../../../nrf5_SDK_for_Mesh_v5.0.0_src/models/foundation/config/include;../../../../nrf5_SDK_for_Mesh_v5.0.0_src/models/foundation/health/include;../../../../nRF5_SDK_17.0.2_d674dde/external/segger_rtt;sourcesFiles"
+      debug_additional_load_file="$(SDK_ROOT:../../../../nRF5_SDK_17.0.2_d674dde)/components/softdevice/s132/hex/s132_nrf52_7.2.0_softdevice.hex"
+      debug_start_from_entry_point_symbol="No"
+      debug_target_connection="J-Link"
+      linker_output_format="hex"
+      linker_printf_width_precision_supported="Yes"
+      linker_section_placement_file="$(ProjectDir)/flash_placement.xml"
+      linker_section_placement_macros="FLASH_PH_START=0x0;FLASH_PH_SIZE=0x78000;RAM_PH_START=0x20000000;RAM_PH_SIZE=0xf000;FLASH_START=0x26000;RAM_START=0x20002df0"
+      linker_section_placements_segments="FLASH RX 0x0 0x78000;RAM1 RWX 0x20000000 0xf000"
+      macros="CMSIS_CONFIG_TOOL=$(SDK_ROOT)/external_tools/cmsisconfig/CMSIS_Configuration_Wizard.jar"
+      project_directory=""
+      project_type="Executable" />
+    <folder Name="AA eeprom_drivers">
+      <file file_name="sourcesFiles/eeprom_drivers/nrf52_at24c32_64.c" />
+      <file file_name="sourcesFiles/eeprom_drivers/nrf52_at24c32_64.h" />
+    </folder>
+    <folder Name="AA GPIO_drivers">
+      <file file_name="sourcesFiles/gpio_drivers/custom_gpio_drivers.c" />
+      <file file_name="sourcesFiles/gpio_drivers/custom_gpio_drivers.h" />
+    </folder>
+    <folder Name="AA Sensor_drivers">
+      <file file_name="sourcesFiles/sensor_drivers/DHT.c" />
+      <file file_name="sourcesFiles/sensor_drivers/DHT.h" />
+      <file file_name="sourcesFiles/sensor_drivers/nrf52_AHT10.c" />
+      <file file_name="sourcesFiles/sensor_drivers/nrf52_AHT10.h" />
+      <file file_name="sourcesFiles/sensor_drivers/nrf52_AM2320.c" />
+      <file file_name="sourcesFiles/sensor_drivers/nrf52_AM2320.h" />
+    </folder>
+    <folder Name="AA Timer">
+      <file file_name="sourcesFiles/timer_drivers/nrf52_timer.c" />
+      <file file_name="sourcesFiles/timer_drivers/nrf52_timer.h" />
+    </folder>
+    <folder Name="AA Trungtry">
+      <folder Name="Colors">
+        <file file_name="sourcesFiles/glcd_drivers/Colors/Colors.h" />
+      </folder>
+      <folder Name="Fonts">
+        <file file_name="sourcesFiles/glcd_drivers/Fonts/arial_24pt.c" />
+        <file file_name="sourcesFiles/glcd_drivers/Fonts/arial_42pt.c" />
+        <file file_name="sourcesFiles/glcd_drivers/Fonts/arial_72pt.c" />
+        <file file_name="sourcesFiles/glcd_drivers/Fonts/arial_bold_12pt.c" />
+        <file file_name="sourcesFiles/glcd_drivers/Fonts/arial_bold_14pt.c" />
+        <file file_name="sourcesFiles/glcd_drivers/Fonts/arial_bold_18pt.c" />
+        <file file_name="sourcesFiles/glcd_drivers/Fonts/arial_bold_20pt.c" />
+        <file file_name="sourcesFiles/glcd_drivers/Fonts/arial_bold_22pt.c" />
+        <file file_name="sourcesFiles/glcd_drivers/Fonts/arial_bold_24pt.c" />
+        <file file_name="sourcesFiles/glcd_drivers/Fonts/arial_bold_28pt.c" />
+        <file file_name="sourcesFiles/glcd_drivers/Fonts/arial_bold_32pt.c" />
+        <file file_name="sourcesFiles/glcd_drivers/Fonts/arial_bold_36pt.c" />
+        <file file_name="sourcesFiles/glcd_drivers/Fonts/arial_bold_42pt.c" />
+        <file file_name="sourcesFiles/glcd_drivers/Fonts/arial_bold_48pt.c" />
+        <file file_name="sourcesFiles/glcd_drivers/Fonts/arial_bold_52pt.c" />
+        <file file_name="sourcesFiles/glcd_drivers/Fonts/arial_bold_72pt.c" />
+        <file file_name="sourcesFiles/glcd_drivers/Fonts/arial_bold_8pt.c" />
+        <file file_name="sourcesFiles/glcd_drivers/Fonts/special_characters.c" />
+        <file file_name="sourcesFiles/glcd_drivers/Fonts/yuGothic_42pt.c" />
+        <file file_name="sourcesFiles/glcd_drivers/Fonts/yuGothic_numeric_42pt.c" />
+      </folder>
+      <file file_name="sourcesFiles/include/glcd_config.h" />
+      <file file_name="sourcesFiles/glcd_drivers/ili9341.c" />
+      <file file_name="sourcesFiles/glcd_drivers/st7735.c" />
+      <file file_name="sourcesFiles/glcd_drivers/st7789.c" />
+      <file file_name="sourcesFiles/glcd_drivers/st7789_drivers.c" />
+      <file file_name="sourcesFiles/glcd_drivers/st7789_drivers.h" />
+    </folder>
+    <folder Name="Access">
+      <file file_name="sourcesFiles/mesh/access/src/access.c" />
+      <file file_name="sourcesFiles/mesh/access/src/access_publish.c" />
+      <file file_name="sourcesFiles/mesh/access/src/access_publish_retransmission.c" />
+      <file file_name="sourcesFiles/mesh/access/src/access_reliable.c" />
+      <file file_name="sourcesFiles/mesh/access/src/device_state_manager.c" />
+    </folder>
+    <folder Name="Application">
+      <file file_name="sourcesFiles/include/app_config.h" />
+      <file file_name="sourcesFiles/common/src/app_error_weak.c" />
+      <file file_name="sourcesFiles/common/src/app_level.c" />
+      <file file_name="sourcesFiles/common/src/app_scene.c" />
+      <file file_name="sourcesFiles/common/src/app_transition.c" />
+      <file file_name="sourcesFiles/common/src/assertion_handler_weak.c" />
+      <file file_name="sourcesFiles/common/src/ble_softdevice_support.c" />
+      <file file_name="sourcesFiles/src/main.c" />
+      <file file_name="sourcesFiles/common/src/mesh_adv.c" />
+      <file file_name="sourcesFiles/common/src/mesh_app_utils.c" />
+      <file file_name="sourcesFiles/common/src/mesh_provisionee.c" />
+      <file file_name="sourcesFiles/include/nrf52_backendConfig.h" />
+      <file file_name="sourcesFiles/include/nrf52_uartConfig.h" />
+      <file file_name="sourcesFiles/include/nrf_mesh_config_app.h" />
+      <file file_name="sourcesFiles/common/src/nrf_mesh_weak.c" />
+      <file file_name="sourcesFiles/common/src/pwm_utils.c" />
+      <file file_name="sourcesFiles/common/src/rtt_input.c" />
+      <file file_name="sourcesFiles/include/sdk_config.h" />
+      <file file_name="sourcesFiles/common/src/app_dtt.c" />
+    </folder>
+    <folder Name="Bearer">
+      <file file_name="sourcesFiles/mesh/bearer/src/ad_listener.c" />
+      <file file_name="sourcesFiles/mesh/bearer/src/ad_type_filter.c" />
+      <file file_name="sourcesFiles/mesh/bearer/src/adv_packet_filter.c" />
+      <file file_name="sourcesFiles/mesh/bearer/src/advertiser.c" />
+      <file file_name="sourcesFiles/mesh/bearer/src/bearer_handler.c" />
+      <file file_name="sourcesFiles/mesh/bearer/src/broadcast.c" />
+      <file file_name="sourcesFiles/mesh/bearer/src/filter_engine.c" />
+      <file file_name="sourcesFiles/mesh/bearer/src/gap_address_filter.c" />
+      <file file_name="sourcesFiles/mesh/bearer/src/mesh_pa_lna.c" />
+      <file file_name="sourcesFiles/mesh/bearer/src/radio_config.c" />
+      <file file_name="sourcesFiles/mesh/bearer/src/rssi_filter.c" />
+      <file file_name="sourcesFiles/mesh/bearer/src/scanner.c" />
+    </folder>
+    <folder Name="Board Definition">
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/components/boards/boards.c" />
+    </folder>
+    <folder Name="Board Support">
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/components/libraries/bsp/bsp.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/components/libraries/bsp/bsp_btn_ble.c" />
+    </folder>
+    <folder Name="Configuration Model">
+      <file file_name="sourcesFiles/models/foundation/config/src/composition_data.c" />
+      <file file_name="sourcesFiles/models/foundation/config/src/config_server.c" />
+      <file file_name="sourcesFiles/models/foundation/config/src/packed_index_list.c" />
+    </folder>
+    <folder Name="Core">
+      <file file_name="sourcesFiles/mesh/core/src/aes.c" />
+      <file file_name="sourcesFiles/mesh/core/src/aes_cmac.c" />
+      <file file_name="sourcesFiles/mesh/core/src/beacon.c" />
+      <file file_name="sourcesFiles/mesh/core/src/bearer_event.c" />
+      <file file_name="sourcesFiles/mesh/core/src/cache.c" />
+      <file file_name="sourcesFiles/mesh/core/src/ccm_soft.c" />
+      <file file_name="sourcesFiles/mesh/core/src/core_tx.c" />
+      <file file_name="sourcesFiles/mesh/core/src/core_tx_adv.c" />
+      <file file_name="sourcesFiles/mesh/core/src/core_tx_local.c" />
+      <file file_name="sourcesFiles/mesh/core/src/core_tx_lpn.c" />
+      <file file_name="sourcesFiles/mesh/core/src/emergency_cache.c" />
+      <file file_name="sourcesFiles/mesh/core/src/enc.c" />
+      <file file_name="sourcesFiles/mesh/core/src/event.c" />
+      <file file_name="sourcesFiles/mesh/core/src/fifo.c" />
+      <file file_name="sourcesFiles/mesh/core/src/flash_manager.c" />
+      <file file_name="sourcesFiles/mesh/core/src/flash_manager_defrag.c" />
+      <file file_name="sourcesFiles/mesh/core/src/flash_manager_internal.c" />
+      <file file_name="sourcesFiles/mesh/core/src/fsm.c" />
+      <file file_name="sourcesFiles/mesh/core/src/hal.c" />
+      <file file_name="sourcesFiles/mesh/core/src/heartbeat.c" />
+      <file file_name="sourcesFiles/mesh/core/src/internal_event.c" />
+      <file file_name="sourcesFiles/mesh/core/src/list.c" />
+      <file file_name="sourcesFiles/mesh/core/src/log.c" />
+      <file file_name="sourcesFiles/mesh/core/src/long_timer.c" />
+      <file file_name="sourcesFiles/mesh/core/src/lpn.c" />
+      <file file_name="sourcesFiles/mesh/core/src/mesh_config.c" />
+      <file file_name="sourcesFiles/mesh/core/src/mesh_config_backend.c" />
+      <file file_name="sourcesFiles/mesh/core/src/mesh_config_flashman_glue.c" />
+      <file file_name="sourcesFiles/mesh/core/src/mesh_flash.c" />
+      <file file_name="sourcesFiles/mesh/core/src/mesh_lpn_subman.c" />
+      <file file_name="sourcesFiles/mesh/core/src/mesh_mem_stdlib.c" />
+      <file file_name="sourcesFiles/mesh/core/src/mesh_opt.c" />
+      <file file_name="sourcesFiles/mesh/core/src/msg_cache.c" />
+      <file file_name="sourcesFiles/mesh/core/src/msqueue.c" />
+      <file file_name="sourcesFiles/mesh/core/src/net_beacon.c" />
+      <file file_name="sourcesFiles/mesh/core/src/net_packet.c" />
+      <file file_name="sourcesFiles/mesh/core/src/net_state.c" />
+      <file file_name="sourcesFiles/mesh/core/src/network.c" />
+      <file file_name="sourcesFiles/mesh/core/src/nrf_flash.c" />
+      <file file_name="sourcesFiles/mesh/core/src/nrf_mesh.c" />
+      <file file_name="sourcesFiles/mesh/core/src/nrf_mesh_configure.c" />
+      <file file_name="sourcesFiles/mesh/core/src/nrf_mesh_keygen.c" />
+      <file file_name="sourcesFiles/mesh/core/src/nrf_mesh_opt.c" />
+      <file file_name="sourcesFiles/mesh/core/src/nrf_mesh_utils.c" />
+      <file file_name="sourcesFiles/mesh/core/src/packet_buffer.c" />
+      <file file_name="sourcesFiles/mesh/core/src/queue.c" />
+      <file file_name="sourcesFiles/mesh/core/src/rand.c" />
+      <file file_name="sourcesFiles/mesh/core/src/replay_cache.c" />
+      <file file_name="sourcesFiles/mesh/core/src/timer.c" />
+      <file file_name="sourcesFiles/mesh/core/src/timer_scheduler.c" />
+      <file file_name="sourcesFiles/mesh/core/src/timeslot.c" />
+      <file file_name="sourcesFiles/mesh/core/src/timeslot_timer.c" />
+      <file file_name="sourcesFiles/mesh/core/src/toolchain.c" />
+      <file file_name="sourcesFiles/mesh/core/src/transport.c" />
+    </folder>
+    <folder Name="GATT">
+      <file file_name="sourcesFiles/mesh/gatt/src/mesh_gatt.c" />
+      <file file_name="sourcesFiles/mesh/gatt/src/proxy.c" />
+      <file file_name="sourcesFiles/mesh/gatt/src/proxy_filter.c" />
+    </folder>
+    <folder Name="Health Model">
+      <file file_name="sourcesFiles/models/foundation/health/src/health_server.c" />
+    </folder>
+    <folder Name="Mesh stack">
+      <file file_name="sourcesFiles/mesh/stack/src/mesh_stack.c" />
+    </folder>
+    <folder Name="nRF5 SDK">
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/components/libraries/button/app_button.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/components/libraries/util/app_error.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/components/libraries/util/app_error_handler_gcc.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/components/libraries/pwm/app_pwm.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/components/libraries/util/app_util_platform.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/components/ble/common/ble_advdata.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/components/ble/common/ble_conn_params.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/components/ble/common/ble_srv_common.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/components/libraries/atomic/nrf_atomic.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/integration/nrfx/legacy/nrf_drv_ppi.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/integration/nrfx/legacy/nrf_drv_spi.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/integration/nrfx/legacy/nrf_drv_twi.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/components/libraries/gfx/nrf_gfx.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/components/softdevice/common/nrf_sdh.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/components/softdevice/common/nrf_sdh_ble.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/components/softdevice/common/nrf_sdh_soc.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/components/libraries/experimental_section_vars/nrf_section_iter.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/modules/nrfx/drivers/src/nrfx_gpiote.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/modules/nrfx/drivers/src/nrfx_ppi.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/modules/nrfx/drivers/src/nrfx_spi.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/modules/nrfx/drivers/src/nrfx_spim.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/modules/nrfx/drivers/src/nrfx_timer.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/modules/nrfx/drivers/src/nrfx_twi.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/modules/nrfx/drivers/src/nrfx_twim.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/modules/nrfx/drivers/src/nrfx_wdt.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/modules/nrfx/mdk/ses_startup_nrf52.s" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/modules/nrfx/mdk/ses_startup_nrf_common.s" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/modules/nrfx/mdk/system_nrf52.c" />
+    </folder>
+    <folder Name="nRF_Log">
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/components/libraries/log/src/nrf_log_backend_rtt.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/components/libraries/log/src/nrf_log_backend_serial.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/components/libraries/log/src/nrf_log_default_backends.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/components/libraries/log/src/nrf_log_frontend.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/components/libraries/log/src/nrf_log_str_formatter.c" />
+    </folder>
+    <folder Name="nRF_UART">
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/components/libraries/fifo/app_fifo.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/components/libraries/uart/app_uart_fifo.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/integration/nrfx/legacy/nrf_drv_uart.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/modules/nrfx/soc/nrfx_atomic.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/modules/nrfx/drivers/src/prs/nrfx_prs.c">
+        <configuration Name="Debug" build_exclude_from_build="No" />
+      </file>
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/modules/nrfx/drivers/src/nrfx_uart.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/modules/nrfx/drivers/src/nrfx_uarte.c">
+        <configuration Name="Debug" build_exclude_from_build="No" />
+      </file>
+    </folder>
+    <folder Name="Other">
+      <file file_name="sourcesFiles/common/include/app_level.h" />
+      <file file_name="sourcesFiles/external/app_timer/app_timer_mesh.c" />
+      <file file_name="sourcesFiles/external/app_timer/app_timer_workaround.c" />
+      <file file_name="sourcesFiles/common/include/example_common.h" />
+      <file file_name="sourcesFiles/models/model_spec/generic_dtt/src/generic_dtt_mc.c" />
+      <file file_name="sourcesFiles/models/model_spec/generic_dtt/src/generic_dtt_server.c" />
+      <file file_name="sourcesFiles/models/model_spec/generic_level/src/generic_level_client.c" />
+      <file file_name="sourcesFiles/models/model_spec/generic_level/include/generic_level_client.h" />
+      <file file_name="sourcesFiles/models/model_spec/generic_level/include/generic_level_common.h" />
+      <file file_name="sourcesFiles/models/model_spec/generic_level/src/generic_level_mc.c" />
+      <file file_name="sourcesFiles/models/model_spec/generic_level/include/generic_level_mc.h" />
+      <file file_name="sourcesFiles/models/model_spec/generic_level/include/generic_level_messages.h" />
+      <file file_name="sourcesFiles/models/model_spec/generic_level/src/generic_level_server.c" />
+      <file file_name="sourcesFiles/models/model_spec/generic_level/include/generic_level_server.h" />
+      <file file_name="sourcesFiles/models/model_spec/common/src/model_common.c" />
+      <file file_name="sourcesFiles/models/model_spec/common/src/model_config_file.c" />
+      <file file_name="sourcesFiles/models/model_spec/scene/src/scene_client.c" />
+      <file file_name="sourcesFiles/models/model_spec/scene/src/scene_mc.c" />
+      <file file_name="sourcesFiles/models/model_spec/scene/src/scene_setup_server.c" />
+    </folder>
+    <folder Name="Provisioning">
+      <file file_name="sourcesFiles/mesh/prov/src/nrf_mesh_prov.c" />
+      <file file_name="sourcesFiles/mesh/prov/src/nrf_mesh_prov_bearer_gatt.c" />
+      <file file_name="sourcesFiles/mesh/prov/src/prov_beacon.c" />
+      <file file_name="sourcesFiles/mesh/prov/src/prov_bearer_adv.c" />
+      <file file_name="sourcesFiles/mesh/prov/src/prov_provisionee.c" />
+      <file file_name="sourcesFiles/mesh/prov/src/prov_utils.c" />
+      <file file_name="sourcesFiles/mesh/prov/src/provisioning.c" />
+    </folder>
+    <folder Name="SEGGER RTT">
+      <file file_name="sourcesFiles/external/rtt/src/SEGGER_RTT.c" />
+      <file file_name="sourcesFiles/external/rtt/src/SEGGER_RTT_printf.c" />
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/external/segger_rtt/SEGGER_RTT_Syscalls_SES.c" />
+    </folder>
+    <folder Name="Toolchain">
+      <file file_name="$(StudioDir)/source/thumb_crt0.s" />
+    </folder>
+    <folder Name="uECC">
+      <file file_name="sourcesFiles/external/micro-ecc/uECC.c" />
+    </folder>
+    <folder Name="UTF8/UTF16 converter">
+      <file file_name="../../../../nRF5_SDK_17.1.0_ddde560/external/utf_converter/utf.c" />
+    </folder>
+    <configuration
+      Name="Debug"
+      linker_printf_fmt_level="int"
+      linker_printf_fp_enabled="Float" />
+  </project>
+</solution>

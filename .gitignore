@@ -1,0 +1,14 @@
+# Build output (Segger Embedded Studio)
+build/
+Output/
+*.elf
+*.hex
+*.map
+*.bin
+
+# SES cache / máy cá nhân - không nên commit
+*.sjuser
+*.jlink
+.vs/
+
+# Trừ softdevice hex cần giữ nếu bạn có commit sẵn (thường KHÔNG commit, tải từ Nordic)
